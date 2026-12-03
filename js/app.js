@@ -29,20 +29,9 @@
     if (e.key === 'Escape') setMenu(false);
   });
 
-  // Language dropdown
-  var langBtn = qs('[data-lang-toggle]');
-  var langMenu = qs('[data-lang-menu]');
-  if (langBtn && langMenu) {
-    langBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      langMenu.classList.toggle('hidden');
-      langBtn.setAttribute('aria-expanded', langMenu.classList.contains('hidden') ? 'false' : 'true');
-    });
-    document.addEventListener('click', function () {
-      langMenu.classList.add('hidden');
-      langBtn.setAttribute('aria-expanded', 'false');
-    });
-  }
+  // Language dropdown lives in partials/header.php only.
+  // Do not bind [data-lang-toggle] here — a second click handler opens then
+  // immediately re-hides the menu while leaving the chevron rotated.
 
   // Legacy mock success for forms still marked data-mock-form (e.g. partners).
   // Do not use on real endpoints — contact posts to POST /contact and must not fake OK.
