@@ -44,7 +44,8 @@
     });
   }
 
-  // Contact / partners mock success
+  // Legacy mock success for forms still marked data-mock-form (e.g. partners).
+  // Do not use on real endpoints — contact posts to POST /contact and must not fake OK.
   qsa('[data-mock-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
